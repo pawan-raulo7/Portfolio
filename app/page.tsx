@@ -78,7 +78,7 @@ export default function Home() {
               </Tilt3D>
               <Tilt3D max={10} scale={1.06}>
                 <Link
-                  href="https://drive.google.com/file/d/1b9veLEzh1HaDFc77IUnjnVIdK4TVMjf3/view?usp=sharing"
+                  href="https://drive.google.com/file/d/1WYKO456UQFaZQOR3rScDkYroeHUK5m-N/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block px-8 py-3 border border-gray-300 text-gray-700 rounded-full hover:border-gray-900 hover:text-gray-900 transition-colors whitespace-nowrap cursor-pointer bg-white/70"
