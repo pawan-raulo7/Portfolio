@@ -27,20 +27,20 @@ export default function About() {
                 About
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-I'm a machine learning engineer focused on building intelligent systems using data-driven approaches. With expertise in machine learning, data analysis, and artificial intelligence, I develop scalable solutions that solve real-world problems.
+                I'm a machine learning engineer focused on building intelligent systems using data-driven approaches. With expertise in machine learning, data analysis, and artificial intelligence, I develop scalable solutions that solve real-world problems.
               </p>
               <div className="flex items-center space-x-6">
-                <a 
-                  href="https://www.linkedin.com/in/pawan-raulo-349526326" 
-                  target="_blank" 
+                <a
+                  href="https://www.linkedin.com/in/pawan-raulo-349526326"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors cursor-pointer"
                 >
                   <i className="ri-linkedin-fill text-gray-700 w-5 h-5 flex items-center justify-center"></i>
                 </a>
-                <a 
-                  href="https://github.com/pawan-raulo7" 
-                  target="_blank" 
+                <a
+                  href="https://github.com/pawan-raulo7"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors cursor-pointer"
                 >
@@ -49,7 +49,7 @@ I'm a machine learning engineer focused on building intelligent systems using da
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
                 src="/images/Pawan.jpeg"
                 alt="Pawan Raulo"
                 className="w-full h-[650px] object-cover object-center rounded-xl"
@@ -59,65 +59,65 @@ I'm a machine learning engineer focused on building intelligent systems using da
         </div>
       </section>
 
-{/* Journey Highlights */}
-<section className="py-20 bg-white">
-  <div className="max-w-3xl mx-auto px-4">
-    <div className="text-center mb-14">
-      <h2 className="text-4xl font-light text-gray-900 mb-4">
-        Journey Highlights
-      </h2>
-      <p className="text-gray-600 max-w-2xl mx-auto">
-        Some of the experiences that have shaped my journey in technology,
-        leadership, and innovation.
-      </p>
-    </div>
+      {/* Journey Highlights */}
+      <section className="py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <div className="text-center mb-14">
+            <h2 className="text-4xl font-light text-gray-900 mb-4">
+              Journey Highlights
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Some of the experiences that have shaped my journey in technology,
+              leadership, and innovation.
+            </p>
+          </div>
 
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
-      {/* Microsoft */}
-      <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300">
-        <img
-          src="/images/microsoft.jpeg"
-          alt="Microsoft Visit"
-          className="max-w-full h-auto"
-        />
+            {/* Microsoft */}
+            <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300">
+              <img
+                src="/images/microsoft.jpeg"
+                alt="Microsoft Visit"
+                className="max-w-full h-auto"
+              />
 
-        <div className="p-8">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-3">
-            Microsoft Office Visit
-          </h3>
+              <div className="p-8">
+                <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                  Microsoft Office Visit
+                </h3>
 
-          <p className="text-gray-600 leading-7">
-            Visited Microsoft's Hyderabad campus for co-pilont agent workshop conducted by Microsoft data forage community,
-            and interacting with industry professionals.
-          </p>
+                <p className="text-gray-600 leading-7">
+                  Visited Microsoft's Hyderabad campus for co-pilont agent workshop conducted by Microsoft data forage community,
+                  and interacting with industry professionals.
+                </p>
+              </div>
+            </div>
+
+            {/* Alan Turing Club */}
+            <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300">
+              <img
+                src="/images/club.jpeg"
+                alt="Alan Turing Club"
+                className="max-w-full h-auto"
+              />
+
+              <div className="p-8">
+                <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                  Alan Turing Club
+                </h3>
+
+                <p className="text-gray-600 leading-7">
+                  Served as General Secretary and Partnership Lead, organizing
+                  technical workshops, hackathons, speaker sessions, and community
+                  initiatives that empowered students through technology.
+                </p>
+              </div>
+            </div>
+
+          </div>
         </div>
-      </div>
-
-      {/* Alan Turing Club */}
-      <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300">
-        <img
-          src="/images/club.jpeg"
-          alt="Alan Turing Club"
-          className="max-w-full h-auto"
-        />
-
-        <div className="p-8">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-3">
-            Alan Turing Club
-          </h3>
-
-          <p className="text-gray-600 leading-7">
-            Served as General Secretary and Partnership Lead, organizing
-            technical workshops, hackathons, speaker sessions, and community
-            initiatives that empowered students through technology.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* Experience & Achievements Section */}
       <section className="py-16 bg-gray-50">
@@ -125,7 +125,7 @@ I'm a machine learning engineer focused on building intelligent systems using da
           <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-12 text-center">
             Experience & Achievements
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-lg border border-gray-100">
               <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">

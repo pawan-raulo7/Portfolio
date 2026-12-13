@@ -37,25 +37,25 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-gray-900 mb-4">Connect</h4>
             <div className="space-y-3">
-              <a 
-                href="https://www.linkedin.com/in/pawan-raulo-349526326" 
-                target="_blank" 
+              <a
+                href="https://www.linkedin.com/in/pawan-raulo-349526326"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center text-gray-600 hover:text-gray-900 text-sm transition-colors"
               >
                 <i className="ri-linkedin-fill w-4 h-4 flex items-center justify-center mr-2"></i>
                 LinkedIn
               </a>
-              <a 
-                href="https://github.com/pawan-raulo7" 
-                target="_blank" 
+              <a
+                href="https://github.com/pawan-raulo7"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center text-gray-600 hover:text-gray-900 text-sm transition-colors"
               >
                 <i className="ri-github-fill w-4 h-4 flex items-center justify-center mr-2"></i>
                 GitHub
               </a>
-              <a 
+              <a
                 href="mailto:pawanraulo@gmail.com"
                 className="flex items-center text-gray-600 hover:text-gray-900 text-sm transition-colors"
               >
@@ -68,7 +68,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-200 mt-8 pt-6 text-center">
           <p className="text-gray-500 text-sm">
-            © 2025 Pawan Raulo. All rights reserved.
+            © 2026 Pawan Raulo. All rights reserved.
           </p>
         </div>
       </div>

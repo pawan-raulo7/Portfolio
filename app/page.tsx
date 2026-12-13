@@ -1,24 +1,61 @@
-
 'use client';
 
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Tilt3D from '@/components/Tilt3D';
+import SkillSphere, { type Skill } from '../components/SkillSphere';
 import Link from 'next/link';
-import SkillChart from '@/components/SkillChart';
+
+const Hero3D = dynamic(() => import('@/components/Hero3D'), { ssr: false });
+
+const skills: Skill[] = [
+  { name: 'React', icon: 'ri-reactjs-line text-blue-500' },
+  { name: 'Angular', icon: 'ri-angularjs-line text-red-600' },
+  { name: 'Node.js', icon: 'ri-nodejs-line text-green-600' },
+  { name: 'MongoDB', icon: 'ri-database-2-line text-orange-500' },
+  { name: 'GitHub', icon: 'ri-github-fill text-gray-800' },
+  { name: 'Figma', img: '/images/figma.png', imgClass: 'w-8 h-8 object-contain' },
+  { name: 'Flutter', icon: 'ri-flutter-line text-blue-400' },
+  { name: 'Tailwind', icon: 'ri-tailwind-css-line text-teal-500' },
+  { name: 'HTML5', icon: 'ri-html5-line text-orange-600' },
+  { name: 'CSS3', icon: 'ri-css3-line text-blue-600' },
+  { name: 'Supabase', img: '/images/supabase.png' },
+  { name: 'Python', img: '/images/python.png' },
+  { name: 'PostgreSQL', img: '/images/postgre.png' },
+  { name: 'Git', img: '/images/git.png' },
+  { name: 'Java', img: '/images/java.png' },
+  { name: 'Tableau', img: '/images/dashboard.png' },
+  { name: 'Wordpress', img: '/images/wordpress.png', imgClass: 'w-14 h-14' },
+  { name: 'Canva', img: '/images/canva.png' },
+  { name: 'Machine Learning', img: '/images/machine-learning.png' },
+  { name: 'MySQL', img: '/images/sql.png' },
+];
+
+const services = [
+  { title: 'Web Development', desc: 'Full-stack web applications with modern frameworks', icon: 'ri-code-s-slash-line', bg: 'bg-indigo-100', text: 'text-indigo-600' },
+  { title: 'Machine Learning', desc: 'Advanced machine learning and intelligent systems solutions', icon: 'ri-bar-chart-line', bg: 'bg-green-100', text: 'text-green-600' },
+  { title: 'Stock Market', desc: 'Trading strategies and market analysis tools', icon: 'ri-stock-line', bg: 'bg-yellow-100', text: 'text-yellow-600' },
+  { title: 'AI Development', desc: 'AI-powered applications', icon: 'ri-robot-line', bg: 'bg-purple-100', text: 'text-purple-600' },
+];
+
+const stats = [
+  { value: '10+', label: 'Real Projects' },
+  { value: '3+', label: 'Years Experience' },
+  { value: 'Winner', label: 'Hackathon Winner' },
+  { value: '5+', label: 'Technologies' },
+];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-      
+
       {/* Hero Section */}
-      <section 
-        className="min-h-screen flex items-center justify-center relative bg-cover bg-center"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://readdy.ai/api/search-image?query=Modern%20minimalist%20workspace%20with%20clean%20desk%20setup%2C%20laptop%2C%20notebook%2C%20and%20geometric%20patterns%20in%20soft%20neutral%20colors%2C%20professional%20developer%20environment%20with%20subtle%20tech%20elements%2C%20clean%20white%20background%20with%20gentle%20shadows&width=1920&height=1080&seq=hero-bg&orientation=landscape')`
-        }}
-      >
-        <div className="max-w-6xl mx-auto px-6 py-20">
+      <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-white">
+        <Hero3D />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-20">
           <div className="text-center">
             <h1 className="text-5xl md:text-7xl font-light text-gray-900 mb-6 leading-tight">
               Pawan Raulo
@@ -27,44 +64,38 @@ export default function Home() {
               Machine Learning Engineer
             </p>
             <p className="text-lg text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed">
-Turning data into intelligent systems by building and optimizing machine learning models for real-world impact.
+              Turning data into intelligent systems by building and optimizing machine learning models for real-world impact.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-              <Link 
-                href="/portfolio"
-                className="px-8 py-3 bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors whitespace-nowrap cursor-pointer"
-              >
-                View My Work
-              </Link>
-<Link
-  href="https://drive.google.com/file/d/1b9veLEzh1HaDFc77IUnjnVIdK4TVMjf3/view?usp=sharing"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="px-8 py-3 border border-gray-300 text-gray-700 rounded-full hover:border-gray-900 hover:text-gray-900 transition-colors whitespace-nowrap cursor-pointer"
->
-                Resume
-              </Link>
+              <Tilt3D max={10} scale={1.06}>
+                <Link
+                  href="/portfolio"
+                  className="block px-8 py-3 bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  View My Work
+                </Link>
+              </Tilt3D>
+              <Tilt3D max={10} scale={1.06}>
+                <Link
+                  href="https://drive.google.com/file/d/1b9veLEzh1HaDFc77IUnjnVIdK4TVMjf3/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-8 py-3 border border-gray-300 text-gray-700 rounded-full hover:border-gray-900 hover:text-gray-900 transition-colors whitespace-nowrap cursor-pointer bg-white/70"
+                >
+                  Resume
+                </Link>
+              </Tilt3D>
             </div>
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-              <div className="text-center">
-                <div className="text-2xl font-semibold text-gray-900 mb-1">10+</div>
-                <div className="text-sm text-gray-600">Real Projects</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-semibold text-gray-900 mb-1">3+</div>
-                <div className="text-sm text-gray-600">Years Experience</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-semibold text-gray-900 mb-1">Winner</div>
-                <div className="text-sm text-gray-600">Hackathon Winner</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-semibold text-gray-900 mb-1">5+</div>
-                <div className="text-sm text-gray-600">Technologies</div>
-              </div>
+              {stats.map((s) => (
+                <Tilt3D key={s.label} max={14} className="text-center">
+                  <div className="text-2xl font-semibold text-gray-900 mb-1">{s.value}</div>
+                  <div className="text-sm text-gray-600">{s.label}</div>
+                </Tilt3D>
+              ))}
             </div>
           </div>
         </div>
@@ -79,129 +110,7 @@ Turning data into intelligent systems by building and optimizing machine learnin
               I combine AI, software engineering, and modern technologies to create intelligent, scalable, and impactful solutions.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-reactjs-line text-2xl text-blue-500 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">React</span>
-            </div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <i className="ri-angularjs-line text-2xl text-red-600 w-8 h-8 flex items-center justify-center"></i>
-  </div>
-  <span className="text-sm font-medium text-gray-700">Angular</span>
-</div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-nodejs-line text-2xl text-green-600 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">Node.js</span>
-            </div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-database-2-line text-2xl text-orange-500 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">MongoDB</span>
-            </div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-github-fill text-2xl text-gray-800 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">GitHub</span>
-            </div>
-
-<div className="text-center group"> <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow"> <img src="/images/figma.png" alt="Figma" className="w-8 h-8 object-contain"/> </div> <span className="text-sm font-medium text-gray-700">Figma</span> </div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-flutter-line text-2xl text-blue-400 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">Flutter</span>
-            </div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-tailwind-css-line text-2xl text-teal-500 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">Tailwind</span>
-            </div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-html5-line text-2xl text-orange-600 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">HTML5</span>
-            </div>
-            <div className="text-center group">
-              <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-                <i className="ri-css3-line text-2xl text-blue-600 w-8 h-8 flex items-center justify-center"></i>
-              </div>
-              <span className="text-sm font-medium text-gray-700">CSS3</span>
-            </div>
-
-            <div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/supabase.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Supabase</span>
-</div>
-
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/python.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Python</span>
-</div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/postgre.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">PostgreSQL</span>
-</div>
-
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/git.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Git</span>
-</div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/java.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Java</span>
-</div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/dashboard.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Tableau</span>
-</div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/wordpress.png"  className="w-14 h-14" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Wordpress</span>
-</div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/canva.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Canva</span>
-</div>
-
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/machine-learning.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">Machine Learning</span>
-</div>
-<div className="text-center group">
-  <div className="w-16 h-16 bg-white rounded-xl shadow-md flex items-center justify-center mx-auto mb-3 group-hover:shadow-lg transition-shadow">
-    <img src="/images/sql.png"  className="w-8 h-8" />
-  </div>
-  <span className="text-sm font-medium text-gray-700">MySQL</span>
-</div>
-
-          </div>
+          <SkillSphere skills={skills} />
         </div>
       </section>
 
@@ -209,46 +118,32 @@ Turning data into intelligent systems by building and optimizing machine learnin
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-4">
-              What I Do
-            </h2>
-            <p className="text-gray-600 text-lg">
-              Comprehensive digital solutions for modern businesses
-            </p>
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-4">What I Do</h2>
+            <p className="text-gray-600 text-lg">Comprehensive digital solutions for modern businesses</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center p-6 bg-white rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
-              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <i className="ri-code-s-slash-line text-indigo-600 text-xl w-6 h-6 flex items-center justify-center"></i>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Web Development</h3>
-              <p className="text-gray-600 text-sm">Full-stack web applications with modern frameworks</p>
-            </div>
-
-            <div className="text-center p-6 bg-white rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <i className="ri-bar-chart-line text-green-600 text-xl w-6 h-6 flex items-center justify-center"></i>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Machine Learning</h3>
-              <p className="text-gray-600 text-sm">Advanced machine learning and intelligent systems solutions</p>
-            </div>
-
-            <div className="text-center p-6 bg-white rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
-              <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <i className="ri-stock-line text-yellow-600 text-xl w-6 h-6 flex items-center justify-center"></i>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Stock Market</h3>
-              <p className="text-gray-600 text-sm">Trading strategies and market analysis tools</p>
-            </div>
-
-            <div className="text-center p-6 bg-white rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <i className="ri-robot-line text-purple-600 text-xl w-6 h-6 flex items-center justify-center"></i>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">AI Development</h3>
-              <p className="text-gray-600 text-sm">AI-powered applications</p>
-            </div>
+            {services.map((s) => (
+              <Tilt3D
+                key={s.title}
+                max={10}
+                scale={1.03}
+                className="text-center p-6 bg-white rounded-lg border border-gray-100 hover:border-gray-200 hover:shadow-xl transition-[border-color,box-shadow]"
+              >
+                <div
+                  className={`w-12 h-12 ${s.bg} rounded-lg flex items-center justify-center mx-auto mb-4`}
+                  style={{ transform: 'translateZ(30px)' }}
+                >
+                  <i className={`${s.icon} ${s.text} text-xl w-6 h-6 flex items-center justify-center`}></i>
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2" style={{ transform: 'translateZ(20px)' }}>
+                  {s.title}
+                </h3>
+                <p className="text-gray-600 text-sm" style={{ transform: 'translateZ(10px)' }}>
+                  {s.desc}
+                </p>
+              </Tilt3D>
+            ))}
           </div>
         </div>
       </section>
