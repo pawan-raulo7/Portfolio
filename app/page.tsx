@@ -61,7 +61,7 @@ export default function Home() {
               Pawan Raulo
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 mb-8 font-light">
-              Machine Learning Engineer
+              Developer
             </p>
             <p className="text-lg text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed">
               Turning data into intelligent systems by building and optimizing machine learning models for real-world impact.
